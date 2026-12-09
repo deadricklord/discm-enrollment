@@ -31,7 +31,6 @@ class CoursesModel:
 
     def __init__(self, primary_path, replica_path, pool_size=5):
         self.db = RedundantDatabase(primary_path, replica_path, label="COURSES-DB", pool_size=pool_size)
-        # ponytail: single lock for enrollments; switch to per-course locks if enrollment traffic spikes
         self.lock = threading.Lock()
         self.init_db()
 

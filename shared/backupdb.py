@@ -123,7 +123,6 @@ class RedundantDatabase:
         self.replica_path = replica_path
         self.label = label
         self.pool_size = pool_size
-        # ponytail: single write lock per DB; fine for low-write SQLite, move to Postgres if write contention grows
         self.write_lock = threading.Lock()
 
         # Make sure the DB folders (like backupdb/) exist before opening anything

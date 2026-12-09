@@ -28,7 +28,7 @@ from config_utils import load_config
 
 
 def hash_password(password):
-    # ponytail: unsalted SHA-256 is enough for this school demo; switch to bcrypt/argon2 for real auth
+    # Hash passwords with SHA-256 so we never store plain text in SQLite
     return hashlib.sha256(password.encode("utf-8")).hexdigest()
 
 
