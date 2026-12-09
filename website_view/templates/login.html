@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card login-card">
+  <h2 style="margin-top: 0;">Welcome Back</h2>
+  <p class="subtitle">Sign in with your student or faculty credentials.</p>
+
+  <form method="POST" action="{{ url_for('login_page') }}">
+    <label for="username">Username</label>
+    <input id="username" type="text" name="username" placeholder="e.g. student1 or prof1" required>
+
+    <label for="password">Password</label>
+    <input id="password" type="password" name="password" placeholder="Enter your password" required>
+
+    <button type="submit" class="btn-full">Sign In</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Online Enrollment System</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      font-family: "Segoe UI", Arial, sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      background-color: #eef2f6;
+      color: #1f2937;
+    }
+
+    /* Colored Top Banner */
+    header {
+      background: linear-gradient(135deg, #14532d, #166534);
+      color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+    }
+    nav {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+    }
+    .nav-links a {
+      color: #dcfce7;
+      text-decoration: none;
+      margin-left: 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: #ffffff; text-decoration: underline; }
+    .user-badge {
+      background: rgba(255, 255, 255, 0.16);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      margin-right: 8px;
+    }
+    .btn-logout {
+      background: rgba(255, 255, 255, 0.2);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-weight: 600;
+    }
+    .btn-logout:hover { background: rgba(255, 255, 255, 0.32); }
+
+    /* Main Content Area */
+    main {
+      flex: 1;
+      width: 100%;
+      max-width: 900px;
+      margin: 28px auto;
+      padding: 0 20px;
+    }
+
+    /* Cards & Alerts */
+    .card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 24px;
+      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
+    }
+    .login-card {
+      max-width: 400px;
+      margin: 36px auto;
+      border-top: 5px solid #166534;
+    }
+    .subtitle {
+      color: #6b7280;
+      font-size: 0.9rem;
+      margin-top: -8px;
+      margin-bottom: 20px;
+    }
+    .alert {
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      border-radius: 8px;
+      font-weight: 500;
+    }
+    .alert-success { background: #d1fae5; color: #065f46; border: 1px solid #a7f3d0; }
+    .alert-error { background: #fee2e2; color: #991b1b; border: 1px solid #fecaca; }
+
+    /* Inputs, Buttons & Tables */
+    label { font-size: 0.9rem; font-weight: 600; color: #374151; }
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px 12px;
+      margin: 6px 0 14px 0;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-size: 0.95rem;
+    }
+    input:focus {
+      outline: none;
+      border-color: #166534;
+      box-shadow: 0 0 0 3px rgba(22, 101, 52, 0.15);
+    }
+    button {
+      background: #166534;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { background: #14532d; }
+    .btn-full { width: 100%; padding: 11px; margin-top: 4px; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      margin-top: 12px;
+    }
+    th, td { border-bottom: 1px solid #e5e7eb; padding: 11px 14px; text-align: left; }
+    th { background: #f8fafc; color: #334155; font-size: 0.9rem; }
+    tr:last-child td { border-bottom: none; }
+
+    /* Bottom Footer */
+    footer {
+      background: #1e293b;
+      color: #94a3b8;
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 0.85rem;
+      margin-top: 40px;
+    }
+    footer span { color: #86efac; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <div class="nav-links">
+        <span class="brand">Enrollment Portal</span>
+        {% if user %}
+          <a href="{{ url_for('courses_page') }}">Courses</a>
+          <a href="{{ url_for('grades_page') }}">Grades</a>
+          <a href="{{ url_for('announcements_page') }}">Announcements</a>
+        {% endif %}
+      </div>
+      <div class="nav-links">
+        {% if user %}
+          <span class="user-badge">{{ user.username }} ({{ user.role }})</span>
+          <form action="{{ url_for('logout_action') }}" method="POST" style="display:inline;">
+            <button type="submit" class="btn-logout">Logout</button>
+          </form>
+        {% else %}
+          <a href="{{ url_for('login_page') }}">Login</a>
+        {% endif %}
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% for category, message in messages %}
+        <div class="alert alert-{{ category }}">{{ message }}</div>
+      {% endfor %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer>
+    <span>View Node Online</span> &bull; Group Monolith &bull; Distributed MVC + gRPC Enrollment System
+  </footer>
+</body>
+</html>

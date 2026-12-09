@@ -1,0 +1,16 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Local SQLite databases & WAL files (auto-created on node startup)
+*.db
+*.db-wal
+*.db-shm
+**/backupdb/
+
+# Internal / OS files
+GROUP_GUIDE.txt
+.DS_Store
+Thumbs.db

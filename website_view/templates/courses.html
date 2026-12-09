@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Available Courses</h2>
+
+{% if service_error %}
+  <div class="alert alert-error">{{ service_error }}</div>
+{% elif courses %}
+  <table>
+    <thead>
+      <tr>
+        <th>Code</th>
+        <th>Course Title</th>
+        <th>Slots</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for c in courses %}
+      <tr>
+        <td>{{ c.code }}</td>
+        <td>{{ c.title }}</td>
+        <td>{{ c.enrolled_count }} / {{ c.max_slots }}</td>
+        <td>
+          {% if user.role == "student" %}
+            {% if c.is_enrolled %}
+              <span>Enrolled</span>
+            {% elif c.enrolled_count >= c.max_slots %}
+              <span>Full</span>
+            {% else %}
+              <form method="POST" action="{{ url_for('enroll_action') }}" style="margin:0;">
+                <input type="hidden" name="course_code" value="{{ c.code }}">
+                <button type="submit">Enroll</button>
+              </form>
+            {% endif %}
+          {% else %}
+            <span>View Only</span>
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No courses found.</p>
+{% endif %}
+{% endblock %}

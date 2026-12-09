@@ -1,0 +1,4 @@
+ANNOUNCEMENTS_PORT=50054
+PRIMARY_DB=announcements_primary.db
+REPLICA_DB=backupdb/announcements_replica.db
+POOL_SIZE=5

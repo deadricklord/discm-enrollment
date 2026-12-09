@@ -1,0 +1,4 @@
+GRADES_PORT=50053
+PRIMARY_DB=grades_primary.db
+REPLICA_DB=backupdb/grades_replica.db
+POOL_SIZE=5

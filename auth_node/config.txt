@@ -1,0 +1,4 @@
+AUTH_PORT=50051
+PRIMARY_DB=auth_primary.db
+REPLICA_DB=backupdb/auth_replica.db
+POOL_SIZE=5

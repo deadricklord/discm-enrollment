@@ -1,0 +1,45 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{% if user.role == "faculty" %}Grades Management{% else %}Previous Grades{% endif %}</h2>
+
+{% if user.role == "faculty" %}
+  <h3>Upload Student Grade</h3>
+  <form method="POST" action="{{ url_for('upload_grade_action') }}">
+    <input type="text" name="student_id" placeholder="Student ID (e.g. S001)" required>
+    <input type="text" name="course_code" placeholder="Course Code (e.g. CS101)" required>
+    <input type="text" name="term" placeholder="Term (e.g. Term 1 2026)" required>
+    <input type="text" name="grade" placeholder="Grade (e.g. 4.0)" required>
+    <button type="submit">Upload Grade</button>
+  </form>
+  <hr>
+{% endif %}
+
+{% if service_error %}
+  <div class="alert alert-error">{{ service_error }}</div>
+{% elif grades %}
+  <table>
+    <thead>
+      <tr>
+        {% if user.role == "faculty" %}<th>Student ID</th>{% endif %}
+        <th>Course Code</th>
+        <th>Term</th>
+        <th>Grade</th>
+        <th>Uploaded By</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for g in grades %}
+      <tr>
+        {% if user.role == "faculty" %}<td>{{ g.student_id }}</td>{% endif %}
+        <td>{{ g.course_code }}</td>
+        <td>{{ g.term }}</td>
+        <td>{{ g.grade }}</td>
+        <td>{{ g.uploaded_by }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>No grades recorded yet.</p>
+{% endif %}
+{% endblock %}

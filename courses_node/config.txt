@@ -1,0 +1,4 @@
+COURSES_PORT=50052
+PRIMARY_DB=courses_primary.db
+REPLICA_DB=backupdb/courses_replica.db
+POOL_SIZE=5

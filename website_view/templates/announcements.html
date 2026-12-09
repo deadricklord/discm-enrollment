@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Campus & Enrollment Announcements</h2>
+
+{% if user.role == "faculty" %}
+  <div class="card" style="margin-bottom: 22px;">
+    <h3 style="margin-top: 0;">Post New Announcement</h3>
+    <form method="POST" action="{{ url_for('post_announcement_action') }}">
+      <label for="title">Title</label>
+      <input id="title" type="text" name="title" placeholder="e.g. Midterm Schedule Posted" required>
+
+      <label for="body">Message</label>
+      <textarea id="body" name="body" rows="3" placeholder="Write your announcement here..." required
+        style="width: 100%; padding: 10px 12px; margin: 6px 0 14px 0; border: 1px solid #cbd5e1; border-radius: 6px; font-family: inherit; font-size: 0.95rem;"></textarea>
+
+      <button type="submit">Publish Announcement</button>
+    </form>
+  </div>
+{% endif %}
+
+{% if service_error %}
+  <div class="alert alert-error">{{ service_error }}</div>
+{% elif announcements %}
+  {% for a in announcements %}
+    <div class="card" style="margin-bottom: 14px; border-left: 4px solid #166534;">
+      <h3 style="margin: 0 0 6px 0;">{{ a.title }}</h3>
+      <div style="font-size: 0.85rem; color: #6b7280; margin-bottom: 10px;">
+        Posted by <strong>{{ a.posted_by }}</strong> • {{ a.created_at }}
+      </div>
+      <p style="margin: 0; line-height: 1.5;">{{ a.body }}</p>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>No announcements posted yet.</p>
+{% endif %}
+{% endblock %}

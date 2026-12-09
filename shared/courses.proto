@@ -1,0 +1,33 @@
+syntax = "proto3";
+
+package courses;
+
+service CoursesService {
+  rpc ListCourses (ListCoursesRequest) returns (ListCoursesResponse);
+  rpc EnrollCourse (EnrollRequest) returns (EnrollResponse);
+}
+
+message Course {
+  string code = 1;
+  string title = 2;
+  int32 max_slots = 3;
+  int32 enrolled_count = 4;
+  bool is_enrolled = 5;
+}
+
+message ListCoursesRequest {}
+
+message ListCoursesResponse {
+  bool success = 1;
+  string message = 2;
+  repeated Course courses = 3;
+}
+
+message EnrollRequest {
+  string course_code = 1;
+}
+
+message EnrollResponse {
+  bool success = 1;
+  string message = 2;
+}
